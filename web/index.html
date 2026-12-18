@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Text Assistant | Autocomplete & Spell Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <header class="top">
+        <div class="brand">
+            <div class="logo">Aa</div>
+            <div>
+                <h1>Smart Text Assistant</h1>
+                <p class="subtitle">Autocomplete and spell checker in one text area</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <div class="ed-wrap" id="edWrap">
+            <div id="backdrop" class="ed-layer" aria-hidden="true"></div>
+            <div id="mirror" class="ed-layer" aria-hidden="true"></div>
+            <textarea id="editor" placeholder="Start typing here... (try: I lovv beaut)" spellcheck="false"
+                      autocomplete="off" autocapitalize="off"></textarea>
+            <div id="popup" class="ac-popup" role="listbox" hidden></div>
+        </div>
+
+        <div class="ed-bar">
+            <span id="status" class="muted" aria-live="polite">0 words</span>
+            <span class="ed-actions">
+          <button id="checkButton" class="primary" type="button">Check spelling <span>→</span></button>
+          <button id="learnButton" class="secondary" type="button" title="Add every word in the text to the dictionary">Learn words</button>
+          <button id="clearButton" class="secondary" type="button">Clear</button>
+        </span>
+        </div>
+
+        <div id="checkResults" class="check-results" aria-live="polite"></div>
+
+        <p class="legend">Suggestions pop up at your cursor &middot; <span class="wavy">red underline</span> = possible
+            misspelling (click it for fixes) &middot; &uarr;&darr; Enter/Tab to insert, Esc to close</p>
+    </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
